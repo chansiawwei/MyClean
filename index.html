@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Audit — F&B Sanitation Specialists</title>
+  <meta name="description" content="Professional after-hours deep cleaning and sanitation for Malaysian F&B establishments. Audit-ready by morning, zero disruption to your operations." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#00020A',
+              900: '#020817',
+              800: '#0A0E1F',
+              700: '#0F172A',
+              600: '#1E293B',
+              500: '#334155',
+            },
+            brand: {
+              blue:  '#0EA5E9',
+              bluedark: '#0369A1',
+              green: '#10B981',
+              greendark: '#059669',
+            }
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease forwards',
+            'pulse-slow': 'pulse 3s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%':   { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base */
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; }
+    body {
+      background-color: #020817;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Gradient mesh background */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14,165,233,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 60%, rgba(16,185,129,0.08) 0%, transparent 60%),
+        #020817;
+    }
+
+    /* Animated gradient border */
+    .glow-border {
+      position: relative;
+    }
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(14,165,233,0.6), rgba(16,185,129,0.3), rgba(14,165,233,0.1));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Card shimmer */
+    .card-glass {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+
+    /* Number glow */
+    .stat-glow {
+      text-shadow: 0 0 30px rgba(14,165,233,0.5);
+    }
+
+    /* Hover lift */
+    .hover-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(14,165,233,0.15);
+    }
+
+    /* Timeline connector */
+    .step-line::after {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 44px;
+      bottom: -16px;
+      width: 2px;
+      background: linear-gradient(to bottom, rgba(14,165,233,0.4), rgba(14,165,233,0.05));
+    }
+
+    /* WhatsApp button pulse */
+    .wa-pulse {
+      animation: waPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+      50%       { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hover-lift, .wa-pulse { animation: none !important; transition: none !important; }
+    }
+
+    /* Noise texture overlay */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* Marquee */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      animation: marquee 30s linear infinite;
+      display: flex;
+      width: max-content;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     FLOATING NAVBAR
+═══════════════════════════════════════════════ -->
+<header id="navbar" class="fixed top-4 left-4 right-4 z-50 transition-all duration-300">
+  <nav class="max-w-6xl mx-auto flex items-center justify-between px-5 py-3 rounded-2xl card-glass border border-white/[0.08] transition-all duration-300">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-2.5 group" aria-label="Midnight Audit Home">
+      <!-- Icon: moon + sparkle -->
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-green flex items-center justify-center flex-shrink-0">
+        <svg class="w-4.5 h-4.5 w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="white"/>
+        </svg>
+      </div>
+      <span class="font-700 text-sm font-bold tracking-tight text-white">
+        Midnight<span class="text-brand-blue">Audit</span>
+      </span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-6 text-sm text-slate-400">
+      <li><a href="#services" class="hover:text-white transition-colors duration-200 cursor-pointer">Services</a></li>
+      <li><a href="#how-it-works" class="hover:text-white transition-colors duration-200 cursor-pointer">How It Works</a></li>
+      <li><a href="#why-us" class="hover:text-white transition-colors duration-200 cursor-pointer">Why Us</a></li>
+      <li><a href="#pricing" class="hover:text-white transition-colors duration-200 cursor-pointer">Pricing</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <a href="#contact"
+       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-blue hover:bg-sky-400 text-white text-sm font-semibold transition-colors duration-200 cursor-pointer">
+      <!-- WhatsApp icon -->
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      <span class="hidden sm:inline">Get a Quote</span>
+    </a>
+  </nav>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero-bg noise relative min-h-screen flex flex-col items-center justify-center px-4 pt-28 pb-20 overflow-hidden">
+
+  <!-- Background grid lines -->
+  <div class="absolute inset-0 opacity-[0.03]"
+       style="background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px); background-size: 60px 60px;"
+       aria-hidden="true"></div>
+
+  <!-- Floating orbs -->
+  <div class="absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-brand-blue/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-brand-green/8 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative max-w-4xl mx-auto text-center">
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-blue/30 bg-brand-blue/10 text-brand-blue text-xs font-semibold mb-6 reveal">
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-green animate-pulse-slow inline-block"></span>
+      Available Tonight · Klang Valley, Malaysia
+    </div>
+
+    <!-- Headline -->
+    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.08] tracking-tight mb-6 reveal delay-100">
+      Your Kitchen,
+      <span class="block bg-gradient-to-r from-brand-blue via-sky-300 to-brand-green bg-clip-text text-transparent">
+        Audit-Ready
+      </span>
+      by Morning.
+    </h1>
+
+    <!-- Subheadline -->
+    <p class="text-slate-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10 reveal delay-200">
+      We deep-clean and sanitize your F&amp;B establishment every night while you sleep —
+      so you never have to worry about a health inspection again.
+    </p>
+
+    <!-- CTA group -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 reveal delay-300">
+      <a href="#contact"
+         class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-brand-blue hover:bg-sky-400 text-white font-bold text-base transition-all duration-200 cursor-pointer shadow-lg shadow-sky-500/20 hover:shadow-sky-400/30">
+        <!-- Calendar icon -->
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Book a Free Night Trial
+      </a>
+      <a href="#how-it-works"
+         class="inline-flex items-center gap-2 px-7 py-4 rounded-2xl border border-white/10 hover:border-white/20 bg-white/[0.04] hover:bg-white/[0.07] text-white font-semibold text-base transition-all duration-200 cursor-pointer">
+        See How It Works
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Trust strip -->
+    <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500 reveal delay-400">
+      <span class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-brand-green" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Ministry of Health compliant chemicals
+      </span>
+      <span class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-brand-green" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        11 PM – 6 AM operations, zero disruption
+      </span>
+      <span class="flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-brand-green" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Before &amp; after photo report every night
+      </span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     MARQUEE — COMPLIANCE AUTHORITIES
+═══════════════════════════════════════════════ -->
+<div class="border-y border-white/[0.06] bg-midnight-800/60 py-4 overflow-hidden" aria-label="Regulatory bodies we help you comply with">
+  <div class="marquee-track">
+    <!-- Block repeated 2× for infinite loop illusion -->
+    <template id="marqueeItems">
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">DBKL Compliance</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">MBPJ Standards</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">KKM Food Safety Act</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">HACCP-Aligned Protocol</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">ISO 22000 Principles</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">DBKL Compliance</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">MBPJ Standards</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">KKM Food Safety Act</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">HACCP-Aligned Protocol</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+      <span class="mx-8 text-slate-500 text-sm font-medium whitespace-nowrap">ISO 22000 Principles</span>
+      <span class="mx-3 text-white/20" aria-hidden="true">·</span>
+    </template>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PROBLEM SECTION
+═══════════════════════════════════════════════ -->
+<section class="py-24 px-4 bg-midnight-900">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: pain points -->
+      <div class="reveal">
+        <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">The Problem</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight mb-6">
+          Your closing staff are exhausted.<br/>
+          <span class="text-slate-400">Your kitchen suffers for it.</span>
+        </h2>
+        <p class="text-slate-400 text-base leading-relaxed mb-8">
+          After a 12-hour shift, asking kitchen staff to deep-clean exhaust hoods, grease traps, and cold storage is a recipe for shortcuts. And shortcuts fail health audits.
+        </p>
+
+        <ul class="space-y-4">
+          <li class="flex items-start gap-3">
+            <div class="mt-0.5 w-6 h-6 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">Fatigue-driven cleaning misses hidden grease build-up that inspectors catch immediately</p>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="mt-0.5 w-6 h-6 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">One failed DBKL audit can cost you your operating licence — and weeks of lost revenue</p>
+          </li>
+          <li class="flex items-start gap-3">
+            <div class="mt-0.5 w-6 h-6 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-3 h-3 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">A single hygiene review on Google or social media can devastate months of brand building</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right: stat cards -->
+      <div class="grid grid-cols-2 gap-4 reveal delay-200">
+        <div class="glow-border rounded-2xl card-glass p-6 hover-lift cursor-default col-span-2">
+          <p class="text-5xl font-extrabold stat-glow text-brand-blue mb-2">73%</p>
+          <p class="text-slate-400 text-sm leading-relaxed">of Malaysian restaurant health violations are linked to inadequate after-hours cleaning procedures</p>
+        </div>
+        <div class="rounded-2xl card-glass p-5 border border-white/[0.06] hover-lift cursor-default">
+          <p class="text-3xl font-extrabold text-white mb-1">RM 5K+</p>
+          <p class="text-slate-500 text-xs leading-relaxed">average cost per failed health audit (fines + rectification)</p>
+        </div>
+        <div class="rounded-2xl card-glass p-5 border border-white/[0.06] hover-lift cursor-default">
+          <p class="text-3xl font-extrabold text-white mb-1">4.8x</p>
+          <p class="text-slate-500 text-xs leading-relaxed">higher staff turnover in kitchens tasked with late-night cleaning duties</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════════ -->
+<section id="services" class="py-24 px-4 bg-midnight-800 relative overflow-hidden">
+
+  <!-- Decorative glow -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brand-blue/5 blur-3xl rounded-full pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative max-w-6xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">Services Portfolio</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold">Everything your kitchen needs. Nothing it doesn't.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Service 1 -->
+      <article class="glow-border rounded-2xl card-glass p-7 hover-lift cursor-default reveal">
+        <div class="w-11 h-11 rounded-xl bg-brand-blue/15 flex items-center justify-center mb-5">
+          <!-- Broom/sweep icon -->
+          <svg class="w-5 h-5 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 22l4-4m0 0L18.5 6.5a2.121 2.121 0 000-3L17 2a2.121 2.121 0 00-3 0L7 7m0 11l-4-4"/>
+            <path d="M7 7l3 3"/>
+          </svg>
+        </div>
+        <span class="text-xs font-semibold text-brand-blue uppercase tracking-widest mb-2 block">Nightly</span>
+        <h3 class="text-lg font-bold text-white mb-3">Standard Sweep &amp; Sanitize</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+          Comprehensive surface cleaning across all dining areas, kitchen floor degreasing, bin removal, and sanitation spray-down. Completed before 6 AM every night.
+        </p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Dining area + kitchen floors
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Surface disinfection (food-safe agents)
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Nightly photo report via WhatsApp
+          </li>
+        </ul>
+      </article>
+
+      <!-- Service 2 — Featured -->
+      <article class="relative rounded-2xl p-px overflow-hidden hover-lift cursor-default reveal delay-100"
+               style="background: linear-gradient(135deg, #0EA5E9 0%, #10B981 100%);">
+        <div class="rounded-2xl bg-midnight-800 p-7 h-full">
+          <div class="absolute top-5 right-5">
+            <span class="px-2.5 py-1 rounded-full bg-brand-blue/20 text-brand-blue text-[10px] font-bold uppercase tracking-wider">Most Popular</span>
+          </div>
+          <div class="w-11 h-11 rounded-xl bg-brand-green/15 flex items-center justify-center mb-5">
+            <!-- Shield check icon -->
+            <svg class="w-5 h-5 text-brand-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <span class="text-xs font-semibold text-brand-green uppercase tracking-widest mb-2 block">Deep Clean</span>
+          <h3 class="text-lg font-bold text-white mb-3">Audit-Ready Deep Clean</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-5">
+            Intensive full-kitchen overhaul targeting exhaust hoods, commercial deep fryers, behind-equipment grease traps, and cold storage units. Scheduled weekly or bi-weekly.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Exhaust hood &amp; duct degreasing
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Grease trap &amp; drainage flush
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Cold storage &amp; walk-in units
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              QC Lead digital sign-off checklist
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Service 3 -->
+      <article class="rounded-2xl card-glass p-7 border border-white/[0.06] hover-lift cursor-default reveal delay-200">
+        <div class="w-11 h-11 rounded-xl bg-red-500/10 flex items-center justify-center mb-5">
+          <!-- Alert icon -->
+          <svg class="w-5 h-5 text-red-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+        </div>
+        <span class="text-xs font-semibold text-red-400 uppercase tracking-widest mb-2 block">Emergency</span>
+        <h3 class="text-lg font-bold text-white mb-3">Post-Incident Rapid Response</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+          Same-night emergency dispatch for pest control aftermath, localized contamination events, or pre-inspection panic situations. We mobilize within 2 hours.
+        </p>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            2-hour emergency mobilization
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Contamination containment protocol
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Compliance documentation provided
+          </li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════════════ -->
+<section id="how-it-works" class="py-24 px-4 bg-midnight-900">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">The Process</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold">A night in the life of your kitchen.</h2>
+      <p class="text-slate-400 mt-3 max-w-xl mx-auto">From your team's last shift to your morning opening — we handle everything in between.</p>
+    </div>
+
+    <div class="max-w-lg mx-auto space-y-6">
+
+      <!-- Step 1 -->
+      <div class="relative flex gap-5 reveal">
+        <div class="flex-shrink-0 step-line relative">
+          <div class="w-10 h-10 rounded-full bg-brand-blue flex items-center justify-center text-white font-bold text-sm">1</div>
+        </div>
+        <div class="card-glass rounded-2xl border border-white/[0.06] p-5 flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-4 h-4 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span class="text-xs text-brand-blue font-semibold uppercase tracking-wide">11:00 PM</span>
+          </div>
+          <h3 class="font-bold text-white mb-1">Your team closes up &amp; leaves</h3>
+          <p class="text-slate-400 text-sm">Your staff finishes service and heads home to rest. Our team is already on the way.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="relative flex gap-5 reveal delay-100">
+        <div class="flex-shrink-0 step-line relative">
+          <div class="w-10 h-10 rounded-full bg-midnight-600 border-2 border-brand-blue/40 flex items-center justify-center text-white font-bold text-sm">2</div>
+        </div>
+        <div class="card-glass rounded-2xl border border-white/[0.06] p-5 flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span class="text-xs text-sky-300 font-semibold uppercase tracking-wide">11:30 PM – 4:00 AM</span>
+          </div>
+          <h3 class="font-bold text-white mb-1">Our 3-person pod goes to work</h3>
+          <p class="text-slate-400 text-sm">Commercial steam cleaners, food-safe degreasers, and our 47-point digital checklist. Every surface, drain, and hood gets the treatment.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="relative flex gap-5 reveal delay-200">
+        <div class="flex-shrink-0 step-line relative">
+          <div class="w-10 h-10 rounded-full bg-midnight-600 border-2 border-brand-blue/40 flex items-center justify-center text-white font-bold text-sm">3</div>
+        </div>
+        <div class="card-glass rounded-2xl border border-white/[0.06] p-5 flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span class="text-xs text-slate-400 font-semibold uppercase tracking-wide">4:30 AM</span>
+          </div>
+          <h3 class="font-bold text-white mb-1">QC Lead signs off &amp; sends report</h3>
+          <p class="text-slate-400 text-sm">The Quality Control Lead completes the digital checklist and fires a before/after photo report directly to your WhatsApp before sunrise.</p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="relative flex gap-5 reveal delay-300">
+        <div class="flex-shrink-0">
+          <div class="w-10 h-10 rounded-full bg-brand-green flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+        </div>
+        <div class="glow-border rounded-2xl card-glass p-5 flex-1">
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-4 h-4 text-brand-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span class="text-xs text-brand-green font-semibold uppercase tracking-wide">6:00 AM</span>
+          </div>
+          <h3 class="font-bold text-white mb-1">Your team walks into a spotless kitchen</h3>
+          <p class="text-slate-400 text-sm">Audit-ready, compliant, and smelling clean. Every single morning. Without lifting a finger.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHY US
+═══════════════════════════════════════════════ -->
+<section id="why-us" class="py-24 px-4 bg-midnight-800">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">Competitive Edge</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold">Not your average cleaning company.</h2>
+    </div>
+
+    <!-- Bento grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <!-- Large card -->
+      <div class="md:col-span-2 glow-border rounded-2xl card-glass p-8 hover-lift cursor-default reveal">
+        <div class="w-12 h-12 rounded-xl bg-brand-blue/15 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-3">F&amp;B Specialists, Not General Cleaners</h3>
+        <p class="text-slate-400 leading-relaxed">
+          We don't clean offices. Our teams are exclusively trained for commercial kitchens — commercial hood degreasing, food prep cross-contamination prevention, specialized drain management, and deep fryer breakdown. Your general contract cleaner doesn't know the difference between a grease trap and a drain screen. We do.
+        </p>
+        <div class="mt-6 grid grid-cols-3 gap-4">
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-white">47</p>
+            <p class="text-slate-500 text-xs mt-1">Point QC Checklist</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-white">3</p>
+            <p class="text-slate-500 text-xs mt-1">Person Pod per Site</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-extrabold text-white">7h</p>
+            <p class="text-slate-500 text-xs mt-1">Nightly Window</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Small card -->
+      <div class="rounded-2xl card-glass border border-white/[0.06] p-6 hover-lift cursor-default reveal delay-100">
+        <div class="w-10 h-10 rounded-xl bg-brand-green/15 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-brand-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-white mb-2">WhatsApp-First Reporting</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Every morning, you wake up to a timestamped before/after photo report on WhatsApp. No app to download. No portal to log into.</p>
+      </div>
+
+      <!-- Small card -->
+      <div class="rounded-2xl card-glass border border-white/[0.06] p-6 hover-lift cursor-default reveal delay-200">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/10 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-brand-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-white mb-2">Zero Operational Disruption</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">We operate strictly 11 PM – 6 AM. Your revenue hours are never touched. Your team never has to wait.</p>
+      </div>
+
+      <!-- Small card -->
+      <div class="rounded-2xl card-glass border border-white/[0.06] p-6 hover-lift cursor-default reveal delay-300">
+        <div class="w-10 h-10 rounded-xl bg-violet-500/10 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-white mb-2">Digital Client Portal</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Manage schedules, access historical reports, and book deep-clean appointments through your secure client dashboard.</p>
+      </div>
+
+      <!-- Wide card -->
+      <div class="md:col-span-1 rounded-2xl bg-gradient-to-br from-brand-blue/15 to-brand-green/10 border border-brand-blue/20 p-6 hover-lift cursor-default reveal delay-100">
+        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-white mb-2">Save vs. Overtime Cleaning</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Outsourcing to us is typically <span class="text-white font-semibold">cheaper than paying staff overtime</span> for cleaning — and produces dramatically better results.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PORTFOLIO — BEFORE & AFTER
+═══════════════════════════════════════════════ -->
+<section id="portfolio" class="py-24 px-4 bg-midnight-900">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">Our Work</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold">The Midnight Difference.</h2>
+      <p class="text-slate-400 mt-3 max-w-xl mx-auto">Every photo below was taken in the same kitchen — before and after our team works through the night. Drag the slider to see the transformation.</p>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Card 1: Kitchen Floor & Surfaces -->
+      <div class="reveal group" data-compare>
+        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] cursor-ew-resize select-none shadow-2xl shadow-black/50" data-slider-container>
+          <!-- After image (bottom layer, always full width) -->
+          <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=800&q=80"
+               alt="Clean commercial kitchen floor and surfaces after Midnight Audit deep clean"
+               class="absolute inset-0 w-full h-full object-cover"
+               loading="lazy" />
+          <!-- Before image (top layer, clipped by slider) -->
+          <div class="absolute inset-0 overflow-hidden" data-before-clip style="width:50%">
+            <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=800&q=80"
+                 alt="Dirty greasy kitchen surfaces before cleaning"
+                 class="absolute inset-0 w-full h-full object-cover"
+                 style="width: calc(100% / var(--clip-w, 0.5))"
+                 loading="lazy" />
+          </div>
+          <!-- Divider line -->
+          <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-lg z-20 pointer-events-none" data-divider style="left:50%"></div>
+          <!-- Handle -->
+          <div class="absolute top-1/2 -translate-y-1/2 z-30 pointer-events-none" data-handle style="left:50%; transform: translateX(-50%) translateY(-50%)">
+            <div class="w-9 h-9 rounded-full bg-white shadow-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-midnight-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+                <polyline points="9 6 15 12 9 18" style="transform:none"/>
+              </svg>
+            </div>
+          </div>
+          <!-- Before / After labels -->
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider pointer-events-none" aria-hidden="true">Before</span>
+          <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-brand-green/80 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider pointer-events-none" aria-hidden="true">After</span>
+        </div>
+        <div class="mt-4 px-1">
+          <h3 class="font-bold text-white text-sm mb-1">Kitchen Surfaces & Countertops</h3>
+          <p class="text-slate-500 text-xs leading-relaxed">Grease-caked prep counters stripped, degreased, and sanitized to food-safe standards overnight.</p>
+        </div>
+      </div>
+
+      <!-- Card 2: Cooking Line / Stovetop -->
+      <div class="reveal delay-100 group" data-compare>
+        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] cursor-ew-resize select-none shadow-2xl shadow-black/50" data-slider-container>
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80"
+               alt="Clean gleaming commercial restaurant kitchen after deep cleaning"
+               class="absolute inset-0 w-full h-full object-cover"
+               loading="lazy" />
+          <div class="absolute inset-0 overflow-hidden" data-before-clip style="width:50%">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=80"
+                 alt="Busy post-service cooking line before cleaning"
+                 class="absolute inset-0 w-full h-full object-cover"
+                 style="width: calc(100% / var(--clip-w, 0.5))"
+                 loading="lazy" />
+          </div>
+          <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-lg z-20 pointer-events-none" data-divider style="left:50%"></div>
+          <div class="absolute top-1/2 -translate-y-1/2 z-30 pointer-events-none" data-handle style="left:50%; transform: translateX(-50%) translateY(-50%)">
+            <div class="w-9 h-9 rounded-full bg-white shadow-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-midnight-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/><polyline points="9 6 15 12 9 18"/>
+              </svg>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider pointer-events-none" aria-hidden="true">Before</span>
+          <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-brand-green/80 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider pointer-events-none" aria-hidden="true">After</span>
+        </div>
+        <div class="mt-4 px-1">
+          <h3 class="font-bold text-white text-sm mb-1">Cooking Line & Equipment</h3>
+          <p class="text-slate-500 text-xs leading-relaxed">End-of-service cooking equipment deep cleaned with commercial degreasers — audit-ready by 6 AM.</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Cold Storage / General Kitchen -->
+      <div class="reveal delay-200 group" data-compare>
+        <div class="relative rounded-2xl overflow-hidden aspect-[4/3] cursor-ew-resize select-none shadow-2xl shadow-black/50" data-slider-container>
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+               alt="Spotlessly clean professional kitchen after overnight sanitation"
+               class="absolute inset-0 w-full h-full object-cover"
+               loading="lazy" />
+          <div class="absolute inset-0 overflow-hidden" data-before-clip style="width:50%">
+            <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=800&q=80"
+                 alt="Busy restaurant kitchen during service before cleaning"
+                 class="absolute inset-0 w-full h-full object-cover"
+                 style="width: calc(100% / var(--clip-w, 0.5))"
+                 loading="lazy" />
+          </div>
+          <div class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-lg z-20 pointer-events-none" data-divider style="left:50%"></div>
+          <div class="absolute top-1/2 -translate-y-1/2 z-30 pointer-events-none" data-handle style="left:50%; transform: translateX(-50%) translateY(-50%)">
+            <div class="w-9 h-9 rounded-full bg-white shadow-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-midnight-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/><polyline points="9 6 15 12 9 18"/>
+              </svg>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider pointer-events-none" aria-hidden="true">Before</span>
+          <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-brand-green/80 backdrop-blur-sm text-white text-xs font-bold uppercase tracking-wider pointer-events-none" aria-hidden="true">After</span>
+        </div>
+        <div class="mt-4 px-1">
+          <h3 class="font-bold text-white text-sm mb-1">Full Kitchen Environment</h3>
+          <p class="text-slate-500 text-xs leading-relaxed">From cluttered post-service chaos to an immaculate, inspection-ready kitchen. Every night, without fail.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Drag hint -->
+    <p class="text-center text-slate-600 text-xs mt-8 flex items-center justify-center gap-2 reveal">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>
+      </svg>
+      Drag the slider left and right to compare
+    </p>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PRICING
+═══════════════════════════════════════════════ -->
+<section id="pricing" class="py-24 px-4 bg-midnight-900">
+  <div class="max-w-5xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">Pricing</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold">Transparent, contract-based pricing.</h2>
+      <p class="text-slate-400 mt-3 max-w-lg mx-auto">Monthly retainers for predictable costs. One-off deep cleans available. All pricing discussed in your free consultation.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Retainer -->
+      <div class="glow-border rounded-2xl card-glass p-8 hover-lift cursor-default reveal">
+        <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-4 block">Monthly Retainer</span>
+        <p class="text-4xl font-extrabold text-white mb-1">Custom</p>
+        <p class="text-slate-500 text-sm mb-6">Priced per kitchen size &amp; visit frequency</p>
+        <ul class="space-y-3 text-sm text-slate-400 mb-8">
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Nightly visits (5–7x per week)</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Monthly deep clean included</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>WhatsApp daily reports</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Dedicated QC Lead assigned</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Priority emergency dispatch</li>
+        </ul>
+        <a href="#contact"
+           class="block w-full text-center py-3.5 rounded-xl bg-brand-blue hover:bg-sky-400 text-white font-semibold text-sm transition-colors duration-200 cursor-pointer">
+          Get a Custom Quote
+        </a>
+      </div>
+
+      <!-- One-off -->
+      <div class="rounded-2xl card-glass border border-white/[0.06] p-8 hover-lift cursor-default reveal delay-200">
+        <span class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-4 block">One-Off Deep Clean</span>
+        <p class="text-4xl font-extrabold text-white mb-1">From RM 350</p>
+        <p class="text-slate-500 text-sm mb-6">Per session, varies by kitchen size</p>
+        <ul class="space-y-3 text-sm text-slate-400 mb-8">
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Full deep clean (4–6 hours)</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Before/after photo report</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Exhaust hood &amp; grease trap</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Digital compliance certificate</li>
+          <li class="flex items-center gap-2"><svg class="w-4 h-4 text-slate-600 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span class="text-slate-600">No ongoing commitment</span></li>
+        </ul>
+        <a href="#contact"
+           class="block w-full text-center py-3.5 rounded-xl border border-white/10 hover:border-brand-blue/50 hover:bg-brand-blue/10 text-white font-semibold text-sm transition-all duration-200 cursor-pointer">
+          Book a Session
+        </a>
+      </div>
+
+    </div>
+
+    <!-- First Night Free callout -->
+    <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-brand-green/15 to-brand-blue/10 border border-brand-green/25 flex flex-col sm:flex-row items-start sm:items-center gap-4 reveal delay-300">
+      <div class="w-10 h-10 rounded-xl bg-brand-green/20 flex items-center justify-center flex-shrink-0">
+        <svg class="w-5 h-5 text-brand-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <div class="flex-1">
+        <p class="text-white font-bold text-sm mb-0.5">First Night Free — for established F&amp;B chains</p>
+        <p class="text-slate-400 text-sm">We're confident you'll see the difference. Qualifying restaurants receive a complimentary first-night clean. No strings attached.</p>
+      </div>
+      <a href="#contact"
+         class="flex-shrink-0 px-5 py-2.5 rounded-xl bg-brand-green hover:bg-emerald-400 text-white font-semibold text-sm transition-colors duration-200 cursor-pointer whitespace-nowrap">
+        Claim Offer
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     CONTACT / CTA
+═══════════════════════════════════════════════ -->
+<section id="contact" class="py-24 px-4 bg-midnight-800 relative overflow-hidden">
+
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-blue/8 blur-3xl rounded-full"></div>
+  </div>
+
+  <div class="relative max-w-3xl mx-auto text-center">
+
+    <span class="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block reveal">Ready to Start?</span>
+    <h2 class="text-3xl md:text-5xl font-extrabold mb-5 reveal delay-100">
+      Wake up to a kitchen<br/>
+      <span class="bg-gradient-to-r from-brand-blue to-brand-green bg-clip-text text-transparent">you're proud of.</span>
+    </h2>
+    <p class="text-slate-400 text-lg mb-10 max-w-xl mx-auto reveal delay-200">
+      Drop us a WhatsApp and we'll arrange a free site visit and consultation. Most clients are onboarded within 48 hours.
+    </p>
+
+    <!-- Contact card -->
+    <div class="glow-border rounded-2xl card-glass p-8 text-left reveal delay-300">
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-6">
+        <div>
+          <label for="name" class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">Restaurant / Business Name</label>
+          <input type="text" id="name" placeholder="e.g. Nasi Kandar Pelita SS2"
+                 class="w-full bg-midnight-700 border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-blue/60 transition-all duration-200" />
+        </div>
+        <div>
+          <label for="phone" class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">WhatsApp Number</label>
+          <input type="tel" id="phone" placeholder="+60 12 345 6789"
+                 class="w-full bg-midnight-700 border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-brand-blue/60 transition-all duration-200" />
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label for="service" class="block text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wider">I'm interested in</label>
+        <select id="service"
+                class="w-full bg-midnight-700 border border-white/[0.08] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-blue/60 transition-all duration-200 cursor-pointer">
+          <option value="" class="bg-midnight-700">Select a service…</option>
+          <option value="nightly" class="bg-midnight-700">Nightly Standard Sweep &amp; Sanitize</option>
+          <option value="deep" class="bg-midnight-700">Audit-Ready Deep Clean</option>
+          <option value="emergency" class="bg-midnight-700">Emergency Post-Incident</option>
+          <option value="trial" class="bg-midnight-700">First Night Free Trial</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="https://wa.me/60123456789?text=Hi%2C%20I'm%20interested%20in%20Midnight%20Audit%20F%26B%20sanitation%20services."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="flex-1 inline-flex items-center justify-center gap-2.5 py-4 rounded-xl bg-brand-green hover:bg-emerald-400 text-white font-bold text-sm transition-colors duration-200 cursor-pointer wa-pulse">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Message Us on WhatsApp
+        </a>
+        <button type="button"
+                class="flex-1 inline-flex items-center justify-center gap-2.5 py-4 rounded-xl bg-brand-blue hover:bg-sky-400 text-white font-bold text-sm transition-colors duration-200 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Schedule a Site Visit
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="bg-midnight-950 border-t border-white/[0.05] py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-green flex items-center justify-center">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="white"/>
+            </svg>
+          </div>
+          <span class="font-bold text-sm text-white">Midnight<span class="text-brand-blue">Audit</span></span>
+        </div>
+        <p class="text-slate-500 text-sm leading-relaxed max-w-xs">
+          Professional after-hours F&amp;B sanitation. Keeping Malaysian kitchens audit-ready, one night at a time.
+        </p>
+        <p class="text-slate-600 text-xs mt-4">Operations: 11:00 PM – 6:00 AM · Klang Valley</p>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Services</h4>
+        <ul class="space-y-2.5 text-sm text-slate-500">
+          <li><a href="#services" class="hover:text-slate-300 transition-colors cursor-pointer">Nightly Standard Clean</a></li>
+          <li><a href="#services" class="hover:text-slate-300 transition-colors cursor-pointer">Audit-Ready Deep Clean</a></li>
+          <li><a href="#services" class="hover:text-slate-300 transition-colors cursor-pointer">Emergency Response</a></li>
+          <li><a href="#pricing" class="hover:text-slate-300 transition-colors cursor-pointer">Pricing</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Contact</h4>
+        <ul class="space-y-2.5 text-sm text-slate-500">
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-green flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            WhatsApp: +60 12-345 6789
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-blue flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            hello@midnightaudit.my
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/[0.05] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-slate-600 text-xs">© 2025 Midnight Audit F&amp;B Sanitation. All rights reserved.</p>
+      <p class="text-slate-600 text-xs">Kuala Lumpur, Malaysia · SSM Registered</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     FLOATING WHATSAPP BUTTON
+═══════════════════════════════════════════════ -->
+<a href="https://wa.me/60123456789?text=Hi%2C%20I'm%20interested%20in%20Midnight%20Audit%20F%26B%20sanitation%20services."
+   target="_blank"
+   rel="noopener noreferrer"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-brand-green hover:bg-emerald-400 flex items-center justify-center shadow-xl shadow-emerald-900/50 wa-pulse transition-colors duration-200 cursor-pointer"
+   aria-label="Contact us on WhatsApp">
+  <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+
+<!-- ═══════════════════════════════════════════════
+     JS: Scroll reveal + marquee fill + navbar shrink
+═══════════════════════════════════════════════ -->
+<script>
+  // --- Scroll Reveal ---
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // --- Marquee fill ---
+  const template = document.getElementById('marqueeItems');
+  const track = document.querySelector('.marquee-track');
+  if (template && track) {
+    const frag = template.content.cloneNode(true);
+    track.appendChild(frag);
+  }
+
+  // --- Navbar shrink on scroll ---
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      navbar.querySelector('nav').classList.add('py-2');
+      navbar.querySelector('nav').classList.remove('py-3');
+    } else {
+      navbar.querySelector('nav').classList.add('py-3');
+      navbar.querySelector('nav').classList.remove('py-2');
+    }
+  }, { passive: true });
+
+  // --- Before/After Drag Sliders ---
+  document.querySelectorAll('[data-slider-container]').forEach(container => {
+    const beforeClip = container.querySelector('[data-before-clip]');
+    const beforeImg  = beforeClip.querySelector('img');
+    const divider    = container.querySelector('[data-divider]');
+    const handle     = container.querySelector('[data-handle]');
+    let dragging = false;
+
+    function setPosition(pct) {
+      pct = Math.max(0.03, Math.min(0.97, pct));
+      beforeClip.style.width = (pct * 100) + '%';
+      beforeImg.style.width  = (100 / pct) + '%';
+      divider.style.left     = (pct * 100) + '%';
+      handle.style.left      = (pct * 100) + '%';
+    }
+
+    function getPercent(clientX) {
+      const rect = container.getBoundingClientRect();
+      return (clientX - rect.left) / rect.width;
+    }
+
+    // Mouse
+    container.addEventListener('mousedown', e => { dragging = true; setPosition(getPercent(e.clientX)); e.preventDefault(); });
+    window.addEventListener('mousemove',    e => { if (dragging) setPosition(getPercent(e.clientX)); });
+    window.addEventListener('mouseup',      ()  => { dragging = false; });
+
+    // Touch
+    container.addEventListener('touchstart', e => { dragging = true; setPosition(getPercent(e.touches[0].clientX)); }, { passive: true });
+    window.addEventListener('touchmove',     e => { if (dragging) setPosition(getPercent(e.touches[0].clientX)); }, { passive: true });
+    window.addEventListener('touchend',      ()  => { dragging = false; });
+  });
+</script>
+
+</body>
+</html>
