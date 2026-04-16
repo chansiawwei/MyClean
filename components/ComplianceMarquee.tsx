@@ -1,3 +1,4 @@
+// Items are static compliance labels — no translation needed
 const ITEMS = [
   'DBKL Compliance',
   'MBPJ Standards',
@@ -7,10 +8,9 @@ const ITEMS = [
   'MOH-Approved Chemicals',
 ]
 
-export default function ComplianceMarquee() {
-  // Duplicate for seamless infinite loop
-  const repeated = [...ITEMS, ...ITEMS]
+const repeated = [...ITEMS, ...ITEMS]
 
+export default function ComplianceMarquee() {
   return (
     <div
       className="border-y border-white/[0.06] bg-midnight-800/60 py-4 overflow-hidden"

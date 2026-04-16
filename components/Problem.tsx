@@ -1,27 +1,22 @@
+import { getTranslations } from 'next-intl/server'
 import RevealOnScroll from './RevealOnScroll'
 
-const painPoints = [
-  'Fatigue-driven cleaning misses hidden grease build-up that inspectors catch immediately',
-  'One failed DBKL audit can cost you your operating licence — and weeks of lost revenue',
-  'A single hygiene review on Google or social media can devastate months of brand building',
-]
+export default async function Problem() {
+  const t = await getTranslations('problem')
 
-export default function Problem() {
+  const painPoints = [t('pain1'), t('pain2'), t('pain3')]
+
   return (
     <section className="py-24 px-4 bg-midnight-900">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
 
-        {/* Pain points */}
         <RevealOnScroll>
-          <span className="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">The Problem</span>
+          <span className="text-brand-blue text-xs font-bold uppercase tracking-widest mb-3 block">{t('label')}</span>
           <h2 className="text-3xl md:text-4xl font-extrabold leading-tight mb-6">
-            Your closing staff are exhausted.<br />
-            <span className="text-slate-400">Your kitchen suffers for it.</span>
+            {t('headline1')}<br />
+            <span className="text-slate-400">{t('headline2')}</span>
           </h2>
-          <p className="text-slate-400 text-base leading-relaxed mb-8">
-            After a 12-hour shift, asking kitchen staff to deep-clean exhaust hoods, grease traps,
-            and cold storage is a recipe for shortcuts. And shortcuts fail health audits.
-          </p>
+          <p className="text-slate-400 text-base leading-relaxed mb-8">{t('body')}</p>
           <ul className="space-y-4">
             {painPoints.map((point) => (
               <li key={point} className="flex items-start gap-3">
@@ -36,22 +31,19 @@ export default function Problem() {
           </ul>
         </RevealOnScroll>
 
-        {/* Stat cards */}
         <RevealOnScroll delay={200}>
           <div className="grid grid-cols-2 gap-4">
             <div className="glow-border rounded-2xl card-glass p-6 hover-lift cursor-default col-span-2">
-              <p className="text-5xl font-extrabold stat-glow text-brand-blue mb-2">73%</p>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                of Malaysian restaurant health violations are linked to inadequate after-hours cleaning procedures
-              </p>
+              <p className="text-5xl font-extrabold stat-glow text-brand-blue mb-2">{t('stat1Value')}</p>
+              <p className="text-slate-400 text-sm leading-relaxed">{t('stat1Label')}</p>
             </div>
             <div className="rounded-2xl card-glass p-5 border border-white/[0.06] hover-lift cursor-default">
-              <p className="text-3xl font-extrabold text-white mb-1">RM 5K+</p>
-              <p className="text-slate-500 text-xs leading-relaxed">average cost per failed health audit (fines + rectification)</p>
+              <p className="text-3xl font-extrabold text-white mb-1">{t('stat2Value')}</p>
+              <p className="text-slate-500 text-xs leading-relaxed">{t('stat2Label')}</p>
             </div>
             <div className="rounded-2xl card-glass p-5 border border-white/[0.06] hover-lift cursor-default">
-              <p className="text-3xl font-extrabold text-white mb-1">4.8x</p>
-              <p className="text-slate-500 text-xs leading-relaxed">higher staff turnover in kitchens tasked with late-night cleaning duties</p>
+              <p className="text-3xl font-extrabold text-white mb-1">{t('stat3Value')}</p>
+              <p className="text-slate-500 text-xs leading-relaxed">{t('stat3Label')}</p>
             </div>
           </div>
         </RevealOnScroll>
